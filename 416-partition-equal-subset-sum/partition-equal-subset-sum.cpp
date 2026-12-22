@@ -14,18 +14,24 @@ public:
 
         int target = sum / 2;
 
-        vector<bool> dp(target + 1, false);
+        vector<bool>prev(target+1,0);
+        vector<bool>curr(target+1,0);
 
-        dp[0] = true;
+        prev[0] = curr[0] = 1;
+        if(nums[0] <= target)prev[nums[0]] = 1;
+        
+        for(int i = 1;i<n;i++){
+            for(int t = 1;t<=target;t++){
+                bool nottake = prev[t];
 
-        for(int i = 0; i < n; i++) {
-
-            for(int j = target; j >= nums[i]; j--) {
-
-                dp[j] = dp[j] || dp[j - nums[i]];
+                bool take = false;
+                if(nums[i] <= t){
+                    take = prev[t-nums[i]];
+                }
+                curr[t] = take || nottake;
             }
+            prev = curr;
         }
-
-        return dp[target];
+        return prev[target];
     }
 };
