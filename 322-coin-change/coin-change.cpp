@@ -21,26 +21,28 @@ public:
     int coinChange(vector<int>& coins, int amount) {
         int n = coins.size();
 
-        vector<vector<int>>dp(n,vector<int>(amount+1,-1));
+        vector<int>prev(amount+1,-1);
+        vector<int>curr(amount+1,-1);
 
         for(int t = 0;t<=amount;t++){
-            if(t%coins[0] == 0) dp[0][t] = t/coins[0];
-            else dp[0][t] = 1e9;
+            if(t%coins[0] == 0) prev[t] = t/coins[0];
+            else prev[t] = 1e9;
         }
 
         for(int i = 1;i<n;i++){
             for(int a = 0;a<=amount;a++){
 
                 int pick = 1e9;
-                if(a - coins[i] >= 0)pick = 1 + dp[i][a-coins[i]] ;
+                if(a - coins[i] >= 0)pick = 1 + curr[a-coins[i]] ;
 
-                int notpick = dp[i-1][a] ;
+                int notpick = prev[a] ;
 
-                dp[i][a] = min(pick , notpick);
+                curr[a] = min(pick , notpick);
             }
+            prev = curr;
         }
 
-        int ans = dp[n-1][amount];
+        int ans = prev[amount];
         if(ans >= 1e9)return -1;
 
         return ans;
