@@ -21,8 +21,24 @@ public:
     int change(int amount, vector<int>& coins) {
         int n = coins.size();
 
-        vector<vector<int>>dp(n,vector<int>(amount+1,-1));
+        vector<vector<unsigned long long>>dp(n,vector<unsigned long long>(amount+1, 0));
 
-        return ways(amount , coins , 0 , 0 , dp);
+        for(int a = 0;a<=amount;a++){
+            if(a%coins[0] == 0)dp[0][a]++;
+        }
+
+        for(int i = 1;i<n;i++){
+            for(int a = 0;a<=amount;a++){
+
+                unsigned long long take = 0;
+                if(coins[i] <= a)take = dp[i][a-coins[i]];
+
+                unsigned long long nottake = dp[i-1][a];
+
+                 dp[i][a] = take + nottake;
+            }
+        }
+
+        return dp[n-1][amount];
     }
 };
