@@ -24,8 +24,26 @@ public:
         int sum = 0;
         for(int x : nums) sum += x;
 
-        vector<vector<int>>dp(n ,vector<int>(2*sum+1 ,-1));
+        if(target < -sum || target > sum) return 0;
 
-        return ways(nums , target , sum , n-1 , 0 , dp);
+        vector<vector<int>>dp(n ,vector<int>(2*sum+1 ,0));
+
+        dp[0][sum - nums[0]]++;
+        dp[0][sum + nums[0]]++;
+
+        for(int i = 1;i<n;i++){
+            for(int t = -sum;t <= sum;t++){
+
+                int add = 0;
+                if(t+nums[i] <= sum)add = dp[i-1][sum + t + nums[i]];
+
+                int sub = 0;
+                if(t-nums[i] >= -sum)sub = dp[i-1][sum + t - nums[i]];
+
+                dp[i][sum+t] = add + sub;
+            }
+        }
+
+        return dp[n-1][sum+target];
     }
 };
