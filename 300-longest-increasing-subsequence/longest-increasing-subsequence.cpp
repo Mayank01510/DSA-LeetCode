@@ -17,21 +17,17 @@ public:
     int lengthOfLIS(vector<int>& nums) {
         int n = nums.size();
 
-        vector<int>back(n+1,0);
-        vector<int>curr(n+1,0);
+        vector<int>dp(n,1);
+        int maxi = 0;
 
-        for(int i = n-1;i>=0;i--){
-            for(int prev = i-1;prev>=-1;prev--){
-                int take = 0;
-                if(prev == -1 || nums[i] > nums[prev]) take = 1 + back[i+1];
-
-                int nottake = back[prev+1];
-
-                curr[prev+1] = max(take , nottake );
+        for(int i = 0;i<n;i++){
+            for(int prev = 0;prev<i;prev++){
+                if(nums[i] > nums[prev]){
+                    dp[i] = max(dp[i] , 1+dp[prev]);
+                }
             }
-            back = curr;
+            maxi = max(maxi , dp[i]);
         }
-
-        return back[0];
+        return maxi;
     }
 };
